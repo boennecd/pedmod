@@ -31,4 +31,4 @@ The standard checks reported zero errors or warnings. The sanitizer checks of an
   The earlier candidate's check used `--no-manual --use-valgrind --no-stop-on-test-error`.
   `R CMD check` reported `OK`. Valgrind reported **OpenMP allocation**.
 - Windows win-builder (R-devel, release, and oldrelease) and macOS Sequoia on Apple M1.
-  The maintainer reported zero errors or warnings and identified **Archive** as the only note where one occurred.
+  I saw no errors or warnings. The only note across these checks was **Archive**.

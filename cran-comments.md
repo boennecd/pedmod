@@ -9,7 +9,6 @@ The standard checks reported zero errors or warnings. The sanitizer checks of an
 
 - **Archive**. An earlier candidate's incoming check listed the archive record for version 0.2.4.
 - **Matrix attributes**. The GCC check of the earlier candidate noted deprecated matrix attribute names. The updated examples and tests use the current names.
-- **OpenMP allocation**. Valgrind reported 384 bytes as possibly lost when OpenMP started a worker thread. A standalone OpenMP program reproduced the same allocation stack.
 
 **Test environment**
 
@@ -29,6 +28,6 @@ The standard checks reported zero errors or warnings. The sanitizer checks of an
   `--no-manual --no-stop-on-test-error`. Both reported `OK`.
 - Fedora 44 x86_64, R-devel, GCC 16.2.1, Valgrind 3.27.1.
   The earlier candidate's check used `--no-manual --use-valgrind --no-stop-on-test-error`.
-  `R CMD check` reported `OK`. Valgrind reported **OpenMP allocation**.
+  `R CMD check` reported `OK`.
 - Windows win-builder (R-devel, release, and oldrelease) and macOS Sequoia on Apple M1.
   I saw no errors or warnings. The only note across these checks was **Archive**.

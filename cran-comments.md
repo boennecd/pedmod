@@ -1,28 +1,34 @@
 ## New version submission
 
-CRAN archived pedmod 0.2.4 on 2024-07-02. Version 0.2.5 fixes the invalid
-references that GCC UBSan reported when graph functions used unit vertex
-weights.
+CRAN archived pedmod 0.2.4 after GCC UBSan reported invalid references in graph construction.
+Version 0.2.5 passes vector iterators to the graph routines so they can use unit vertex weights safely.
 
-## Check environments
+## Test environments
 
-- Debian 13 x86_64, R 4.5.0, GCC 14.2.0, `R CMD check --as-cran`.
+The standard checks reported zero errors or warnings. The sanitizer checks of an earlier 0.2.5 candidate reported no sanitizer diagnostics.
+
+- **Archive**. The incoming check listed the archive record for version 0.2.4.
+- **Matrix attributes**. The GCC check of the earlier candidate noted deprecated matrix attribute names. The updated examples and tests use the current names.
+- **OpenMP allocation**. Valgrind reported 384 bytes as possibly lost when OpenMP started a worker thread. A standalone OpenMP program reproduced the same allocation stack.
+
+**Test environment**
+
+- Debian 13 x86_64, R 4.5.0, GCC 14.2.0.
+  `R CMD check --as-cran` reported **Archive**.
 - Ubuntu 26.04.1 x86_64, R 4.5.3, 4.6.2, and R-devel, GCC 15.2.0.
-  macOS 26.7.2 arm64, R 4.6.2, Apple Clang 21.0.0.
-  Windows Server 2022 x64, R 4.6.2, GCC 14.3.0.
-  All used `R CMD check --as-cran --no-manual`.
-- Fedora 44 x86_64, R-devel, GCC 16.2.1 with
-  `-fsanitize=address,undefined,bounds-strict` and
-  `R CMD check --as-cran --no-manual --no-build-vignettes`.
-- Ubuntu 26.04.1 x86_64, R-devel, Clang 23.1.6 with ASan and UBSan.
-  Both checks used `R CMD check --no-manual --no-stop-on-test-error`.
-- Fedora 44 x86_64, R-devel, GCC 16.2.1, Valgrind 3.27.1,
-  `R CMD check --no-manual --use-valgrind --no-stop-on-test-error`.
-- macOS Sequoia 1.52 with a M1 chip.
-- devtools::check_win_devel(), devtools::check_win_release() and 
-  devtools::check_win_oldrelease().
-
-## Results
-
-The standard checks reported no errors or warnings. When there is a note then it 
-is about the prior archival.
+  Each check used `--as-cran --no-manual` with incoming checks disabled.
+  Zero errors, warnings, or notes.
+- macOS Tahoe 26.7.2 arm64, R 4.6.2, Apple Clang 21.0.0.
+  Windows Server x64 (build 26100), R 4.6.2, GCC 14.3.0.
+  Both checks used `--as-cran --no-manual` with incoming checks disabled.
+  Zero errors, warnings, or notes.
+- Fedora 44 x86_64, R-devel, GCC 16.2.1 with `-fsanitize=address,undefined,bounds-strict`.
+  The earlier candidate's check used `--as-cran --no-manual --no-build-vignettes` and reported one note, **Matrix attributes**.
+- Ubuntu 26.04.1 x86_64, R-devel, Clang 23.1.6.
+  The combined ASan and UBSan check and the separate UBSan check of the earlier candidate used
+  `--no-manual --no-stop-on-test-error`. Both reported `OK`.
+- Fedora 44 x86_64, R-devel, GCC 16.2.1, Valgrind 3.27.1.
+  The earlier candidate's check used `--no-manual --use-valgrind --no-stop-on-test-error`.
+  `R CMD check` reported `OK`. Valgrind reported **OpenMP allocation**.
+- Windows win-builder (R-devel, release, and oldrelease) and macOS Sequoia on Apple M1.
+  The maintainer reported zero errors or warnings and identified **Archive** as the only note where one occurred.

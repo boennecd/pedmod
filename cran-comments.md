@@ -8,7 +8,6 @@ Version 0.2.5 passes vector iterators to the graph routines so they can use unit
 The standard checks reported zero errors or warnings. The sanitizer checks of an earlier 0.2.5 candidate reported no sanitizer diagnostics.
 
 - **Archive**. An earlier candidate's incoming check listed the archive record for version 0.2.4.
-- **Matrix attributes**. The GCC check of the earlier candidate noted deprecated matrix attribute names. The updated examples and tests use the current names.
 
 **Test environment**
 

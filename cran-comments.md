@@ -7,14 +7,14 @@ Version 0.2.5 passes vector iterators to the graph routines so they can use unit
 
 The standard checks reported zero errors or warnings. The sanitizer checks of an earlier 0.2.5 candidate reported no sanitizer diagnostics.
 
-- **Archive**. The incoming check listed the archive record for version 0.2.4.
+- **Archive**. An earlier candidate's incoming check listed the archive record for version 0.2.4.
 - **Matrix attributes**. The GCC check of the earlier candidate noted deprecated matrix attribute names. The updated examples and tests use the current names.
 - **OpenMP allocation**. Valgrind reported 384 bytes as possibly lost when OpenMP started a worker thread. A standalone OpenMP program reproduced the same allocation stack.
 
 **Test environment**
 
 - Debian 13 x86_64, R 4.5.0, GCC 14.2.0.
-  `R CMD check --as-cran` reported **Archive**.
+  The earlier candidate's `R CMD check --as-cran` reported **Archive**.
 - Ubuntu 26.04.1 x86_64, R 4.5.3, 4.6.2, and R-devel, GCC 15.2.0.
   Each check used `--as-cran --no-manual` with incoming checks disabled.
   Zero errors, warnings, or notes.

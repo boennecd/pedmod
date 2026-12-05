@@ -8,7 +8,6 @@ Version 0.2.5 passes vector iterators to the graph routines so they can use unit
 The standard checks reported zero errors or warnings. The sanitizer checks of an earlier 0.2.5 candidate reported no sanitizer diagnostics.
 
 - **Archive**. An earlier candidate's incoming check listed the archive record for version 0.2.4.
-- **Matrix attributes**. The GCC check of the earlier candidate noted deprecated matrix attribute names. The updated examples and tests use the current names.
 
 **Test environment**
 
@@ -22,7 +21,7 @@ The standard checks reported zero errors or warnings. The sanitizer checks of an
   Both checks used `--as-cran --no-manual` with incoming checks disabled.
   Zero errors, warnings, or notes.
 - Fedora 44 x86_64, R-devel, GCC 16.2.1 with `-fsanitize=address,undefined,bounds-strict`.
-  The earlier candidate's check used `--as-cran --no-manual --no-build-vignettes` and reported one note, **Matrix attributes**.
+  Zero errors, warnings, or notes.
 - Ubuntu 26.04.1 x86_64, R-devel, Clang 23.1.6.
   The combined ASan and UBSan check and the separate UBSan check of the earlier candidate used
   `--no-manual --no-stop-on-test-error`. Both reported `OK`.
